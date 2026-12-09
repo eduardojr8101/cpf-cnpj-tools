@@ -1,0 +1,218 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #031329;
+    color: #ffffff;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* CABEÇALHO */
+
+.site-header {
+    width: 100%;
+    height: 76px;
+    background-color: #031329;
+    border-bottom: 1px solid #14528b;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.header-content {
+    max-width: 1410px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO E ESCUDO */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    color: #08b9ff;
+}
+
+.brand-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.brand-name {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.brand-name strong {
+    color: #08b9ff;
+}
+
+/* BOTÃO LUA / SOL */
+
+.theme-toggle {
+    width: 66px;
+    height: 40px;
+    padding: 0 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: linear-gradient(135deg, #29496e, #193553);
+    border: 2px solid #6e8fb8;
+    border-radius: 999px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.theme-toggle svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* TEMA ESCURO: LUA ATIVA */
+
+.moon-icon {
+    fill: #ffffff;
+    stroke: #ffffff;
+    stroke-width: 1;
+    opacity: 1;
+}
+
+.sun-icon {
+    fill: none;
+    stroke: #8da6c1;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    opacity: 0.45;
+}
+
+.theme-toggle:hover {
+    box-shadow: 0 0 14px rgba(8, 185, 255, 0.25);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid #08b9ff;
+    outline-offset: 3px;
+}
+
+/* TÍTULO PRINCIPAL */
+
+.hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 24px 48px;
+    text-align: center;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.hero h1 span {
+    color: #08b9ff;
+}
+
+.hero p {
+    margin: 20px 0 0;
+    color: #9fb3cc;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   TEMA CLARO
+======================================== */
+
+html.light-theme body {
+    background-color: #f3f8ff;
+    color: #102b4c;
+}
+
+/* CABEÇALHO NO TEMA CLARO */
+
+html.light-theme .site-header {
+    background-color: #ffffff;
+    border-bottom-color: #d4e3f5;
+}
+
+html.light-theme .brand-name {
+    color: #102b4c;
+}
+
+html.light-theme .brand-name strong {
+    color: #087bd8;
+}
+
+html.light-theme .brand-icon {
+    color: #087bd8;
+}
+
+/* BOTÃO NO TEMA CLARO: SOL ATIVO */
+
+html.light-theme .theme-toggle {
+    background: #e0edff;
+    border-color: #80a9d9;
+}
+
+html.light-theme .moon-icon {
+    fill: #7791b1;
+    stroke: #7791b1;
+    opacity: 0.45;
+}
+
+html.light-theme .sun-icon {
+    fill: #f5a623;
+    stroke: #f5a623;
+    opacity: 1;
+}
+
+/* TÍTULO NO TEMA CLARO */
+
+html.light-theme .hero h1 {
+    color: #102b4c;
+}
+
+html.light-theme .hero h1 span {
+    color: #087bd8;
+}
+
+html.light-theme .hero p {
+    color: #58718e;
+}
