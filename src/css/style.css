@@ -1,5 +1,7 @@
 
-/* CONFIGURAÇÕES GERAIS */
+/* ==========================================
+   CONFIGURAÇÕES GERAIS
+========================================== */
 
 * {
     box-sizing: border-box;
@@ -11,17 +13,23 @@ body {
     font-family: Arial, sans-serif;
     background-color: #031329;
     color: #ffffff;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
 }
 
-/* CABEÇALHO */
+/* ==========================================
+   CABEÇALHO
+========================================== */
 
 .site-header {
     width: 100%;
     height: 76px;
     background-color: #031329;
     border-bottom: 1px solid #14528b;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
 }
 
 .header-content {
@@ -68,7 +76,9 @@ body {
     color: #08b9ff;
 }
 
-/* BOTÃO LUA / SOL */
+/* ==========================================
+   BOTÃO LUA / SOL
+========================================== */
 
 .theme-toggle {
     width: 66px;
@@ -79,10 +89,14 @@ body {
     align-items: center;
     justify-content: space-between;
 
-    background: linear-gradient(135deg, #29496e, #193553);
+    background: linear-gradient(
+        135deg,
+        #29496e,
+        #193553
+    );
+
     border: 2px solid #6e8fb8;
     border-radius: 999px;
-
     cursor: pointer;
 
     transition:
@@ -119,8 +133,22 @@ body {
     opacity: 0.45;
 }
 
+/* BRILHO AZUL */
+
 .theme-toggle:hover {
-    box-shadow: 0 0 14px rgba(8, 185, 255, 0.25);
+    box-shadow:
+        0 0 12px rgba(8, 185, 255, 0.45),
+        0 0 24px rgba(8, 185, 255, 0.25);
+}
+
+/* BRILHO DOURADO NO TEMA CLARO */
+
+html.light-theme .theme-toggle:hover {
+    box-shadow:
+        0 0 8px rgba(245, 166, 35, 0.85),
+        0 0 18px rgba(245, 166, 35, 0.65),
+        0 0 35px rgba(245, 166, 35, 0.40),
+        0 0 50px rgba(245, 166, 35, 0.20);
 }
 
 .theme-toggle:focus-visible {
@@ -128,12 +156,14 @@ body {
     outline-offset: 3px;
 }
 
-/* TÍTULO PRINCIPAL */
+/* ==========================================
+   TÍTULO PRINCIPAL
+========================================== */
 
 .hero {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 64px 24px 48px;
+    padding: 34px 24px 40px;
     text-align: center;
 }
 
@@ -151,21 +181,514 @@ body {
 
 .hero p {
     margin: 20px 0 0;
-    color: #9fb3cc;
+    color: #c5d5e8;
     font-size: 16px;
     line-height: 1.6;
 }
 
-/* ========================================
-   TEMA CLARO
-======================================== */
+/* ==========================================
+   SEÇÃO DE FERRAMENTAS
+========================================== */
+
+.tools-section {
+    width: calc(100% - 124px);
+    max-width: 1412px;
+    margin: 0 auto 40px;
+    padding: 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 26px;
+}
+
+/* ==========================================
+   CARD PRINCIPAL
+========================================== */
+
+.tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    min-width: 0;
+    min-height: 340px;
+    padding: 15px 31px 24px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(19, 83, 155, 0.20),
+            transparent 72%
+        ),
+        linear-gradient(
+            145deg,
+            #09274b 0%,
+            #071c38 65%,
+            #06172f 100%
+        );
+
+    border: 1px solid #2878bd;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 22px rgba(0, 119, 255, 0.08),
+        inset 0 1px 0 rgba(72, 185, 255, 0.08);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.tool-card:hover {
+    border-color: #32a8ff;
+
+    box-shadow:
+        0 0 24px rgba(0, 119, 255, 0.14),
+        inset 0 1px 0 rgba(72, 185, 255, 0.10);
+}
+
+/* ==========================================
+   CABEÇALHO DO CARD
+========================================== */
+
+.tool-card-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    min-height: 76px;
+    padding-left: 9px;
+}
+
+.tool-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 76px;
+    height: 76px;
+
+    color: #27d9ff;
+
+    background: linear-gradient(
+        145deg,
+        #12518e,
+        #073568 65%,
+        #06274d
+    );
+
+    border: 1px solid rgba(33, 170, 255, 0.55);
+    border-radius: 50%;
+
+    box-shadow:
+        inset 0 0 18px rgba(0, 145, 255, 0.18),
+        0 0 16px rgba(0, 145, 255, 0.13);
+}
+
+.tool-card-icon svg {
+    width: 46px;
+    height: 46px;
+
+    filter: drop-shadow(
+        0 0 5px rgba(0, 210, 255, 0.28)
+    );
+}
+
+.tool-card-info {
+    min-width: 0;
+}
+
+.tool-card-info h2 {
+    margin: 0 0 4px;
+    color: #ffffff;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.7px;
+}
+
+.tool-card-info p {
+    margin: 0;
+    color: #e0e9f5;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+/* ==========================================
+   OPÇÕES DO GERADOR
+========================================== */
+
+.tool-card-options {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+.tool-card-options > label:not(.checkbox-label) {
+    flex-shrink: 0;
+    margin: 0;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   SELETOR NATIVO DE ESTADOS — AZUL NEON
+========================================== */
+
+.tool-card-options select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    color-scheme: dark;
+
+    flex: 0 1 210px;
+    width: 210px;
+    min-width: 170px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 36px 0 12px;
+
+    color: #ffffff;
+    background-color: #06152d;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 18px 18px;
+
+    border: 1px solid #0ea5e9;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(14, 165, 233, 0.15);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tool-card-options select:hover {
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(14, 165, 233, 0.25);
+}
+
+.tool-card-options select:focus-visible {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15),
+                0 0 12px rgba(14, 165, 233, 0.20);
+}
+
+.tool-card-options select option {
+    color-scheme: dark;
+    color: #ffffff;
+    background-color: #040d1d;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Seleção azul-ciano: depende do suporte do navegador ao menu nativo. */
+.tool-card-options select option:checked {
+    color: #ffffff;
+    background: #087fc4 linear-gradient(#087fc4, #087fc4);
+}
+
+.tool-card-options select option:hover {
+    color: #ffffff;
+    background-color: #075e96;
+}
+
+/* Alguns navegadores ignoram estas regras na lista nativa do select. */
+.tool-card-options select::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tool-card-options select::-webkit-scrollbar-track {
+    background: #040d1d;
+}
+
+.tool-card-options select::-webkit-scrollbar-thumb {
+    background: #0284c7;
+    border-radius: 6px;
+}
+
+/* ==========================================
+   CHECKBOX E ÍCONE DE INFORMAÇÃO
+========================================== */
+
+.cpf-format-option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Checkbox menor, arredondado e com marca branca proporcional. */
+.checkbox-label input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-grid;
+    place-content: center;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    flex: 0 0 19px;
+    background: #06152d;
+    border: 1px solid #2499e3;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(14, 165, 233, 0.18);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.checkbox-label input[type="checkbox"]:checked {
+    background: #087cff;
+    border-color: #38bdf8;
+}
+
+.checkbox-label input[type="checkbox"]:checked::after {
+    content: "";
+    width: 11px;
+    height: 8px;
+    background: #ffffff;
+    clip-path: polygon(0 45%, 16% 29%, 41% 58%, 85% 0, 100% 13%, 43% 100%);
+}
+
+.checkbox-label input[type="checkbox"]:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+.format-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 22px;
+    height: 22px;
+
+    color: #dceaff;
+    cursor: help;
+
+    transition:
+        color 0.2s ease,
+        filter 0.2s ease;
+}
+
+.format-info svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+}
+
+.format-info:hover {
+    color: #38d9ff;
+
+    filter: drop-shadow(
+        0 0 5px rgba(0, 185, 255, 0.5)
+    );
+}
+
+/* ==========================================
+   RESULTADO DO CPF
+========================================== */
+
+.tool-card-result {
+    display: grid;
+    grid-template-columns:
+        48px
+        minmax(0, 1fr)
+        48px;
+
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 72px;
+    padding: 8px 17px;
+
+    background: linear-gradient(
+        110deg,
+        #103b5a 0%,
+        #0a294a 50%,
+        #102e54 100%
+    );
+
+    border: 1px solid #288ac5;
+    border-radius: 13px;
+
+    box-shadow:
+        inset 0 1px 10px rgba(0, 160, 255, 0.04);
+}
+
+.result-icon {
+    width: 37px;
+    height: 37px;
+    color: #37dcff;
+
+    filter: drop-shadow(
+        0 0 4px rgba(0, 200, 255, 0.24)
+    );
+}
+
+.result-number {
+    display: block;
+    min-width: 0;
+
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    line-height: 1.2;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   BOTÃO COPIAR
+========================================== */
+
+.copy-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+    padding: 0;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        145deg,
+        #1760ac,
+        #0b3973
+    );
+
+    border: 1px solid rgba(44, 146, 255, 0.35);
+    border-radius: 11px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.16);
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.copy-button svg {
+    width: 25px;
+    height: 25px;
+}
+
+.copy-button:hover {
+    background: #1676d7;
+
+    box-shadow:
+        0 0 15px rgba(0, 153, 255, 0.30);
+}
+
+.copy-button:focus-visible {
+    outline: 2px solid #50d4ff;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   BOTÃO GERAR CPF
+========================================== */
+
+.generate-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    width: 100%;
+    min-height: 59px;
+    padding: 12px 20px;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        180deg,
+        #079fff 0%,
+        #087bff 48%,
+        #075cf0 100%
+    );
+
+    border: 1px solid #158eff;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 14px rgba(0, 0, 0, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.generate-button svg {
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+}
+
+.generate-button:hover {
+    filter: brightness(1.10);
+
+    box-shadow:
+        0 0 20px rgba(0, 132, 255, 0.35),
+        0 5px 14px rgba(0, 0, 0, 0.20);
+}
+
+.generate-button:active {
+    transform: translateY(1px);
+}
+
+.generate-button:focus-visible {
+    outline: 2px solid #7cddff;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   TEMA CLARO — CONFIGURAÇÕES GERAIS
+========================================== */
 
 html.light-theme body {
     background-color: #f3f8ff;
     color: #102b4c;
 }
-
-/* CABEÇALHO NO TEMA CLARO */
 
 html.light-theme .site-header {
     background-color: #ffffff;
@@ -184,8 +707,6 @@ html.light-theme .brand-icon {
     color: #087bd8;
 }
 
-/* BOTÃO NO TEMA CLARO: SOL ATIVO */
-
 html.light-theme .theme-toggle {
     background: #e0edff;
     border-color: #80a9d9;
@@ -203,8 +724,6 @@ html.light-theme .sun-icon {
     opacity: 1;
 }
 
-/* TÍTULO NO TEMA CLARO */
-
 html.light-theme .hero h1 {
     color: #102b4c;
 }
@@ -215,4 +734,849 @@ html.light-theme .hero h1 span {
 
 html.light-theme .hero p {
     color: #58718e;
+}
+
+/* ==========================================
+   TEMA CLARO — CARD
+========================================== */
+
+html.light-theme .tool-card {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #edf5ff
+    );
+
+    border-color: #b6d5f3;
+
+    box-shadow:
+        0 6px 24px rgba(30, 80, 150, 0.08);
+}
+
+html.light-theme .tool-card:hover {
+    border-color: #69b5f2;
+
+    box-shadow:
+        0 8px 28px rgba(30, 80, 150, 0.12);
+}
+
+html.light-theme .tool-card-icon {
+    color: #087bd8;
+    background: #e0f0ff;
+    border-color: #a6d5f8;
+}
+
+html.light-theme .tool-card-info h2 {
+    color: #102b4c;
+}
+
+html.light-theme .tool-card-info p {
+    color: #58718e;
+}
+
+html.light-theme .tool-card-options > label:not(.checkbox-label),
+html.light-theme .checkbox-label {
+    color: #193755;
+}
+
+html.light-theme .tool-card-options select {
+    color-scheme: light;
+    color: #193755;
+    background-color: #ffffff;
+    border-color: #9fc8ed;
+}
+
+html.light-theme .tool-card-options select option {
+    color-scheme: light;
+    color: #193755;
+    background: #ffffff;
+}
+
+html.light-theme .format-info {
+    color: #35658f;
+}
+
+html.light-theme .format-info:hover {
+    color: #087bd8;
+}
+
+html.light-theme .tool-card-result {
+    background: linear-gradient(
+        110deg,
+        #e7f5ff,
+        #dceeff
+    );
+
+    border-color: #a2ccef;
+}
+
+html.light-theme .result-icon {
+    color: #087bd8;
+}
+
+html.light-theme .result-number {
+    color: #102b4c;
+}
+
+html.light-theme .copy-button {
+    color: #ffffff;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 1400px) {
+    .tools-section {
+        width: calc(100% - 48px);
+    }
+
+    .tool-card {
+        padding: 18px 22px 24px;
+    }
+
+    .tool-card-header {
+        gap: 20px;
+        padding-left: 0;
+    }
+
+
+    .result-number {
+        font-size: clamp(20px, 2.2vw, 30px);
+    }
+}
+
+@media (max-width: 1100px) {
+    .tool-card-options {
+        flex-wrap: wrap;
+    }
+
+    .tool-card-options select {
+        flex: 1 1 170px;
+        width: auto;
+    }
+
+    .cpf-format-option {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 850px) {
+    .tools-section {
+        width: calc(100% - 40px);
+        max-width: 695px;
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .tool-card-options {
+        gap: 10px;
+    }
+
+    .tool-card-options select {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .cpf-format-option {
+        flex: 1 1 100%;
+    }
+
+    .hero {
+        padding: 36px 16px 30px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+
+    .header-content {
+        padding: 0 16px;
+    }
+
+    .tools-section {
+        width: calc(100% - 28px);
+    }
+
+    .tool-card {
+        padding: 17px;
+        gap: 16px;
+        min-height: auto;
+    }
+
+    .tool-card-header {
+        gap: 14px;
+    }
+
+    .tool-card-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .tool-card-icon svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .tool-card-info h2 {
+        font-size: 22px;
+    }
+
+    .tool-card-info p {
+        font-size: 13px;
+    }
+
+
+    .tool-card-result {
+        grid-template-columns:
+            30px
+            minmax(0, 1fr)
+            38px;
+
+        gap: 7px;
+        padding: 8px;
+    }
+
+    .result-icon {
+        width: 27px;
+        height: 27px;
+    }
+
+    .result-number {
+        font-size: 18px;
+    }
+
+    .copy-button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .copy-button svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .generate-button {
+        font-size: 18px;
+    }
+}
+
+
+/* ==========================================
+   TOOLTIPS PERSONALIZADOS — CPF
+========================================== */
+
+.format-info,
+.copy-button {
+    position: relative;
+}
+
+.format-info::after,
+.copy-button::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 12px);
+    transform: translateY(-50%);
+    z-index: 20;
+    width: max-content;
+    max-width: min(320px, 80vw);
+    padding: 9px 12px;
+    color: #e9f7ff;
+    background: #082341;
+    border: 1px solid #268fd3;
+    border-radius: 9px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32), 0 0 12px rgba(0, 174, 255, 0.14);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    white-space: normal;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.format-info:hover::after,
+.copy-button:hover::after,
+.copy-button:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+html.light-theme .format-info::after,
+html.light-theme .copy-button::after {
+    color: #123554;
+    background: #f1f8ff;
+    border-color: #77b9ec;
+    box-shadow: 0 6px 18px rgba(25, 73, 120, 0.15);
+}
+
+
+/* ==========================================
+   RESPONSIVIDADE GLOBAL — AJUSTES FINAIS
+   Preserva a composição desktop da referência.
+========================================== */
+
+html {
+    min-width: 0;
+}
+
+body, main, .site-header, .hero, .tools-section,
+.tool-card, .tool-card-header, .tool-card-info,
+.tool-card-options, .tool-card-result {
+    min-width: 0;
+}
+
+img, video, canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+svg {
+    max-width: 100%;
+}
+
+.brand-name {
+    overflow-wrap: break-word;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 3.1vw, 44px);
+    overflow-wrap: break-word;
+}
+
+.tools-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tool-card-options select {
+    max-width: 100%;
+}
+
+.tool-card-result > * {
+    min-width: 0;
+}
+
+/* Evita que o tooltip do botão na borda direita saia da tela. */
+.copy-button::after {
+    left: auto;
+    right: calc(100% + 12px);
+}
+
+/* Tablets e notebooks estreitos: uma coluna, com largura confortável. */
+@media (max-width: 1024px) {
+    .tools-section {
+        width: calc(100% - 40px);
+        max-width: 740px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .tool-card {
+        padding: 22px 26px 26px;
+    }
+
+    .tool-card-options {
+        flex-wrap: wrap;
+    }
+
+    .tool-card-options select {
+        flex: 1 1 180px;
+    }
+
+    .cpf-format-option {
+        flex: 0 1 auto;
+    }
+
+    .result-number {
+        font-size: clamp(22px, 3vw, 30px);
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        height: 68px;
+    }
+
+    .header-content {
+        padding: 0 16px;
+        gap: 12px;
+    }
+
+    .brand {
+        min-width: 0;
+        gap: 9px;
+    }
+
+    .brand-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .brand-name {
+        font-size: clamp(17px, 4.5vw, 23px);
+        line-height: 1.15;
+    }
+
+    .theme-toggle {
+        flex-shrink: 0;
+        width: 58px;
+        height: 36px;
+    }
+
+    .hero {
+        padding: 30px 18px 28px;
+    }
+
+    .hero h1 {
+        font-size: clamp(27px, 7vw, 36px);
+        letter-spacing: -0.6px;
+    }
+
+    .hero p {
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
+    .tools-section {
+        width: calc(100% - 28px);
+        gap: 16px;
+    }
+
+    .tool-card {
+        padding: 18px;
+        gap: 16px;
+        min-height: 0;
+        border-radius: 18px;
+    }
+
+    .tool-card-header {
+        gap: 14px;
+        padding-left: 0;
+    }
+
+    .tool-card-icon {
+        width: 58px;
+        height: 58px;
+    }
+
+    .tool-card-icon svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .tool-card-info h2 {
+        font-size: clamp(21px, 5.5vw, 26px);
+    }
+
+    .tool-card-info p {
+        font-size: 13px;
+    }
+
+    .tool-card-options {
+        gap: 10px;
+    }
+
+    .tool-card-options > label:not(.checkbox-label) {
+        font-size: 14px;
+    }
+
+    .tool-card-options select {
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .cpf-format-option {
+        flex: 1 1 100%;
+        gap: 9px;
+    }
+
+    .checkbox-label {
+        font-size: 15px;
+        white-space: normal;
+    }
+
+    .tool-card-result {
+        grid-template-columns: 28px minmax(0, 1fr) 40px;
+        gap: 7px;
+        min-height: 62px;
+        padding: 8px;
+    }
+
+    .result-icon {
+        width: 27px;
+        height: 27px;
+    }
+
+    .result-number {
+        font-size: clamp(16px, 4.7vw, 24px);
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .copy-button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .copy-button svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .generate-button {
+        min-height: 52px;
+        gap: 10px;
+        font-size: 18px;
+    }
+
+    .generate-button svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    /* Em telas estreitas o tooltip do 'i' cabe à esquerda,
+       sem sair pela borda direita do viewport. */
+    .format-info::after {
+        left: auto;
+        right: calc(100% + 8px);
+        max-width: min(235px, calc(100vw - 48px));
+        font-size: 11px;
+    }
+
+    .copy-button::after {
+        right: calc(100% + 8px);
+        max-width: min(190px, calc(100vw - 48px));
+    }
+}
+
+@media (max-width: 360px) {
+    .header-content {
+        padding: 0 12px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+
+    .theme-toggle {
+        width: 52px;
+    }
+
+    .tool-card {
+        padding: 14px;
+    }
+
+    .tool-card-header {
+        gap: 10px;
+    }
+
+    .tool-card-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .tool-card-info h2 {
+        font-size: 20px;
+    }
+
+    .tool-card-result {
+        grid-template-columns: 24px minmax(0, 1fr) 36px;
+        gap: 5px;
+        padding: 7px;
+    }
+
+    .result-icon {
+        width: 23px;
+        height: 23px;
+    }
+
+    .result-number {
+        font-size: 16px;
+    }
+
+    .copy-button {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+
+/* ==========================================
+   HEADER — LARGURA TOTAL DO MONITOR
+========================================== */
+.header-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 clamp(16px, 4vw, 64px);
+}
+
+/* ==========================================
+   VALIDAR CPF — LAYOUT DA REFERÊNCIA
+========================================== */
+.validate-card {
+    justify-content: flex-start;
+}
+
+.validate-card .tool-card-header {
+    margin-bottom: 4px;
+}
+
+.validate-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+}
+
+.validate-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 62px;
+}
+
+.validate-input-wrapper > svg {
+    position: absolute;
+    left: 22px;
+    width: 29px;
+    height: 29px;
+    color: #a9c9e8;
+    pointer-events: none;
+}
+
+.validate-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 15px 0 76px;
+    color: #ffffff;
+    background: linear-gradient(110deg, #10304e, #071b35);
+    border: 1px solid #288ac5;
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    font-size: 17px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.validate-input-wrapper input::placeholder {
+    color: #c1d5e9;
+    opacity: 1;
+}
+
+.validate-input-wrapper input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(14, 165, 233, 0.22);
+}
+
+.validate-form .validate-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 62px;
+    padding: 12px;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.validate-form .validate-button svg {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+#validate-cpf-result {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+#validate-cpf-result:empty {
+    display: none;
+}
+
+html.light-theme .validate-input-wrapper input {
+    color: #102b4c;
+    background: #ffffff;
+    border-color: #9fc8ed;
+}
+
+html.light-theme .validate-input-wrapper input::placeholder,
+html.light-theme .validate-input-wrapper > svg {
+    color: #58718e;
+}
+
+@media (max-width: 1200px) {
+    .validate-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-content {
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .validate-input-wrapper {
+        height: 54px;
+    }
+
+    .validate-input-wrapper > svg {
+        left: 16px;
+        width: 24px;
+        height: 24px;
+    }
+
+    .validate-input-wrapper input {
+        padding-left: 54px;
+        font-size: 15px;
+    }
+
+    .validate-form .validate-button {
+        min-height: 54px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .header-content {
+        padding: 0 12px;
+    }
+}
+
+/* ==========================================
+   CORREÇÃO FINAL — POSIÇÃO E ALTURA VALIDAR CPF
+   Desktop: reservar primeira linha direita para Gerar CNPJ.
+========================================== */
+@media (min-width: 1025px) {
+    .tools-section > .validate-card {
+        grid-column: 1;
+        grid-row: 2;
+    }
+}
+
+.tools-section > .validate-card {
+    min-height: 0;
+    height: auto;
+    align-self: start;
+    gap: 18px;
+    padding-bottom: 30px;
+}
+
+.tools-section > .validate-card .tool-card-header {
+    margin-bottom: 0;
+}
+
+@media (max-width: 1024px) {
+    .tools-section > .validate-card {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+/* ==========================================
+   RESULTADO DO CPF — POSIÇÃO ORIGINAL
+   Verde: válido | Vermelho: inválido | Amarelo: vazio
+========================================== */
+.validate-card { position: relative; }
+
+.validate-card #validate-cpf-result {
+    position: absolute;
+    top: 44px;
+    right: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    max-width: 235px;
+    margin: 0;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.validate-card #validate-cpf-result:empty { display: none; }
+
+.validate-card #validate-cpf-result.is-valid {
+    color: #4ade80;
+    background: rgba(34, 197, 94, 0.10);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.validate-card #validate-cpf-result.is-invalid {
+    color: #fb7185;
+    background: rgba(244, 63, 94, 0.10);
+    border: 1px solid rgba(251, 113, 133, 0.35);
+}
+
+.validate-card #validate-cpf-result.is-empty {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.10);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+/* Só no celular, onde não cabe ao lado do título. */
+@media (max-width: 600px) {
+    .validate-card #validate-cpf-result {
+        position: static;
+        align-self: flex-start;
+        max-width: 100%;
+    }
+}
+
+/* PRIORIDADE CORRETA: INVALIDO NUNCA FICA VERDE */
+.validate-card #validate-cpf-result.is-valid:not(.is-invalid):not(.is-empty) {
+    color: #4ade80;
+    background: rgba(34, 197, 94, 0.10);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+}
+.validate-card #validate-cpf-result.is-invalid,
+.validate-card #validate-cpf-result.is-valid.is-invalid {
+    color: #fb7185 !important;
+    background: rgba(244, 63, 94, 0.10) !important;
+    border: 1px solid rgba(251, 113, 133, 0.35) !important;
+}
+.validate-card #validate-cpf-result.is-empty:not(.is-invalid) {
+    color: #fbbf24 !important;
+    background: rgba(245, 158, 11, 0.10) !important;
+    border: 1px solid rgba(251, 191, 36, 0.35) !important;
+}
+
+
+
+.tool-card-result #cpf-result:empty::before {
+    content: "Ex.: 529.982.247-25";
+    display: inline-block;
+    color: #8294ad;
+    font-size: 20px;
+    font-weight: 400;
+    transform: translateX(-8px);
 }

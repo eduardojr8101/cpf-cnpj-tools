@@ -14,7 +14,7 @@ $nome = "CPF CNPJ Tools";
             document.documentElement.classList.add('light-theme');
         }
     </script>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 
@@ -65,8 +65,253 @@ $nome = "CPF CNPJ Tools";
                 de forma rápida, segura e gratuita.
             </p>
         </section>
-    </main>
 
+        <section class="tools-section">
+            <article class="tool-card">
+                <div class="tool-card-header">
+                    <div class="tool-card-icon">
+                       <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="42"
+                            height="42"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <ellipse cx="12" cy="7.5" rx="3.5" ry="4.2"/>
+                            <path d="M4.5 21v-2.2a7.5 7.5 0 0 1 15 0V21"/>
+                        </svg>
+                    </div>
+
+                    <div class="tool-card-info">
+                        <h2>Gerar CPF</h2>
+                        <p>Gere um CPF válido por estado (UF).</p>
+                    </div> 
+                </div>
+                <div  class="tool-card-options">
+                    <label for="cpf-state">Estado (UF):</label>
+                    <select id="cpf-state" name="cpf-state">
+                        <option value="AC">Acre</option>
+                        <option value="AL">Alagoas</option>
+                        <option value="AP">Amapá</option>
+                        <option value="AM">Amazonas</option>
+                        <option value="BA">Bahia</option>
+                        <option value="CE">Ceará</option>
+                        <option value="DF">Distrito Federal</option>
+                        <option value="ES">Espírito Santo</option>
+                        <option value="GO">Goiás</option>
+                        <option value="MA">Maranhão</option>
+                        <option value="MT">Mato Grosso</option>
+                        <option value="MS">Mato Grosso do Sul</option>
+                        <option value="MG">Minas Gerais</option>
+                        <option value="PA">Pará</option>
+                        <option value="PB">Paraíba</option>
+                        <option value="PR">Paraná</option>
+                        <option value="PE">Pernambuco</option>
+                        <option value="PI">Piauí</option>
+                        <option value="RJ">Rio de Janeiro</option>
+                        <option value="RN">Rio Grande do Norte</option>
+                        <option value="RS">Rio Grande do Sul</option>
+                        <option value="RO">Rondônia</option>
+                        <option value="RR">Roraima</option>
+                        <option value="SC">Santa Catarina</option>
+                        <option value="SP">São Paulo</option>
+                        <option value="SE">Sergipe</option>
+                        <option value="TO">Tocantins</option>
+                    </select>
+                    <div class="cpf-format-option">
+                        <label class="checkbox-label" for="cpf-format">
+                            <input type="checkbox" id="cpf-format" checked>
+                            <span>Gerar com pontuação</span>
+                        </label>
+
+                        <span
+                            class="format-info"
+                            data-tooltip="Exibe o CPF no formato XXX.XXX.XXX-XX"
+                            aria-label="Formato do CPF: XXX.XXX.XXX-XX"
+                            role="img"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="23"
+                                height="23"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 11v6"/>
+                                <circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/>
+                            </svg>
+                        </span>
+                    </div>                   
+                </div>
+                <div class="tool-card-result">
+                    <svg
+                        class="result-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M3 16v-3a9 9 0 0 1 18 0v2"/>
+                        <path d="M6 18v-5a6 6 0 0 1 12 0v1"/>
+                        <path d="M9 20v-7a3 3 0 0 1 6 0v1"/>
+                        <path d="M12 13v3c0 2 1.5 3.5 3 4.5"/>
+                        <path d="M15 16c1 1.5 2 2.3 3.5 3"/>
+                        <path d="M18 15c.8.7 1.6 1.1 2.5 1.4"/>
+                    </svg>
+                    <output id="cpf-result" class="result-number" data-placeholder="Ex.: 529.982.247-25"></output>
+                    <button
+                    type="button"
+                    class="copy-button"
+                    id="copy-cpf"
+                    aria-label="Copiar CPF"
+                    data-tooltip="Copiar CPF"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <rect x="8" y="8" width="13" height="13" rx="2"/>
+                        <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+                    </svg>
+                </button>
+                </div>
+                <button type="button" class="generate-button" id="generate-cpf">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M12 2 21 7v10l-9 5-9-5V7l9-5Z"/>
+                        <path d="m3 7 9 5 9-5"/>
+                        <path d="M12 12v10"/>
+
+                        <circle cx="12" cy="7" r="0.8" fill="currentColor" stroke="none"/>
+
+                        <circle cx="7" cy="12" r="0.7" fill="currentColor" stroke="none"/>
+                        <circle cx="9" cy="17" r="0.7" fill="currentColor" stroke="none"/>
+
+                        <circle cx="17" cy="12" r="0.7" fill="currentColor" stroke="none"/>
+                        <circle cx="15" cy="17" r="0.7" fill="currentColor" stroke="none"/>
+                    </svg>
+
+                    <span>Gerar CPF</span>
+                </button>
+                                    
+               
+            </article>
+
+             <article class="tool-card validate-card">
+                    <div class="tool-card-header">
+                        <div class="tool-card-icon">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="42"
+                                height="42"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                        </div>
+
+                        <div class="tool-card-info">
+                            <h2>Validar CPF</h2>
+                            <p>Verifique se um CPF é válido.</p>
+                        </div>
+                    </div>
+
+                    <div class="validate-form">
+                        <div class="validate-input-wrapper">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+                            </svg>
+
+                            <input
+                                type="text"
+                                id="validate-cpf-input"
+                                placeholder="Ex.: 529.874.360-21"
+                                maxlength="14"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                aria-label="Digite o CPF para validar"
+                            >
+                        </div>
+
+                        <button
+                            type="button"
+                            class="generate-button validate-button"
+                            id="validate-cpf-button"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="m8 12 3 3 5-6"/>
+                            </svg>
+
+                            <span>Validar CPF</span>
+                        </button>
+                    </div>
+
+                    <p id="validate-cpf-result" aria-live="polite"></p>
+                </article>
+        </section>
+    </main>
  <script src="js/app.js"></script>   
 </body>
 </html>
