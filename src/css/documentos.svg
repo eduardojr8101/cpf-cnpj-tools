@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 168" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="blue" x2=".4" y2="1">
+      <stop stop-color="#00cfff"/>
+      <stop offset=".5" stop-color="#007aff"/>
+      <stop offset="1" stop-color="#0051c8"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <g id="icons" fill="none" stroke="url(#blue)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(132 62) rotate(-14)">
+        <rect width="139" height="85" rx="11"/>
+        <circle cx="34" cy="30" r="11"/>
+        <path d="M17 62 C17 40 51 40 51 62 M74 27 H118 M74 43 H111 M74 59 H100"/>
+      </g>
+      <g transform="translate(1260 30) rotate(10)">
+        <path d="M0 156 V62 Q0 56 6 56 H29 M29 102 V8 Q29 0 37 0 H100 Q108 0 108 8 V151" stroke-width="8"/>
+        <path d="M50 23 v13 M77 23 v13 M50 51 v13 M77 51 v13 M50 79 v13 M77 79 v13" stroke-width="11" stroke-linecap="butt"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#icons" filter="url(#glow)" opacity=".75"/>
+  <use href="#icons"/>
+</svg>

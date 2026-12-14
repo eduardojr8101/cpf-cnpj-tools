@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 948" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="#00cfff"/>
+      <stop offset=".17" stop-color="#008cff" stop-opacity=".95"/>
+      <stop offset=".4" stop-color="#005cef" stop-opacity=".12"/>
+      <stop offset=".69" stop-color="#005cef" stop-opacity=".12"/>
+      <stop offset=".9" stop-color="#009aff"/>
+      <stop offset="1" stop-color="#00cdff"/>
+    </linearGradient>
+    <filter id="halo" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="19"/>
+    </filter>
+    <filter id="beam"><feGaussianBlur stdDeviation="4"/></filter>
+    <path id="lines" d="M-10 158 Q125 -5 330 14 M1210 148 Q1420 163 1550 30
+      M1290 230 Q1440 100 1550 140 M-10 852 C210 1020 360 895 610 887
+      M1080 957 C1310 804 1390 947 1550 849"/>
+  </defs>
+  <g fill="none" stroke="url(#light)">
+    <use href="#lines" stroke="#006aff" stroke-width="48" opacity=".46" filter="url(#halo)"/>
+    <use href="#lines" stroke-width="8" opacity=".8" filter="url(#beam)"/>
+    <use href="#lines" stroke-width="1.9"/>
+  </g>
+</svg>

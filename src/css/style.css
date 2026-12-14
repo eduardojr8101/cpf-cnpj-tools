@@ -708,8 +708,9 @@ html.light-theme .brand-icon {
 }
 
 html.light-theme .theme-toggle {
-    background: #e0edff;
-    border-color: #80a9d9;
+    background: #fff9e9;
+    border-color: #ffae32;
+    box-shadow: inset 0 0 14px #ffbd42aa, 0 0 12px #ff990077;
 }
 
 html.light-theme .moon-icon {
@@ -760,7 +761,8 @@ html.light-theme .tool-card:hover {
         0 8px 28px rgba(30, 80, 150, 0.12);
 }
 
-html.light-theme .tool-card-icon {
+html.light-theme .tool-card-icon,
+html.light-theme .feature-icon {
     color: #087bd8;
     background: #e0f0ff;
     border-color: #a6d5f8;
@@ -1361,11 +1363,13 @@ svg {
     pointer-events: none;
 }
 
+
 .validate-input-wrapper input {
     width: 100%;
     min-width: 0;
     height: 100%;
-    padding: 0 15px 0 76px;
+    padding: 0 60px;
+    text-align: center;
     color: #ffffff;
     background: linear-gradient(110deg, #10304e, #071b35);
     border: 1px solid #288ac5;
@@ -1375,6 +1379,7 @@ svg {
     font-size: 17px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+
 
 .validate-input-wrapper input::placeholder {
     color: #c1d5e9;
@@ -1579,4 +1584,709 @@ html.light-theme .validate-input-wrapper > svg {
     font-size: 20px;
     font-weight: 400;
     transform: translateX(-8px);
+}
+
+
+@media (min-width: 1025px) {
+    .tools-section > .generate-cnpj-card {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+.generate-cnpj-card #cnpj-result:empty::before {
+    content: "Ex.: 38.716.529/0001-60";
+    color: #8294ad;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+
+
+@media (min-width: 1025px) {
+    .tools-section > .validate-cnpj-card {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+
+@media (min-width: 1025px) {
+    .tools-section > .tool-card:first-child {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .tools-section > .generate-cnpj-card {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .tools-section > .validate-card:not(.validate-cnpj-card) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .tools-section > .validate-cnpj-card {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+
+/* POSICIONAMENTO DOS 4 CARDS */
+
+@media (min-width: 1025px) {
+    .tools-section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tools-section > .tool-card:first-child {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+    }
+
+    .tools-section > .generate-cnpj-card {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+    }
+
+    .tools-section > .validate-card:not(.validate-cnpj-card) {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+    }
+
+    .tools-section > .validate-cnpj-card {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+    }
+}
+
+
+/* Organização dos quatro cards no desktop */
+@media (min-width: 1025px) {
+    .tools-section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tools-section > .tool-card {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .tools-section > .tool-card:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .tools-section > .generate-cnpj-card {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .tools-section > .validate-card:not(.validate-cnpj-card) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .tools-section > .validate-cnpj-card {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+
+
+/* Validar CNPJ: mesma posição das mensagens do CPF */
+
+.validate-cnpj-card {
+    position: relative;
+}
+
+.validate-cnpj-card #validate-cnpj-result {
+    position: absolute;
+    top: 44px;
+    right: 20px;
+    margin: 0;
+    width: auto;
+    max-width: 55%;
+    z-index: 2;
+}
+
+/* Não reservar espaço quando não houver mensagem */
+.validate-cnpj-card #validate-cnpj-result:empty {
+    display: none;
+}
+
+
+/* Aplicar ao CNPJ o mesmo estilo de resultado do CPF */
+
+.validate-cnpj-card #validate-cnpj-result {
+    position: absolute;
+    top: 44px;
+    right: 20px;
+    margin: 0;
+    width: auto;
+    max-width: 55%;
+    z-index: 2;
+}
+
+/* Mensagem: digite um CNPJ */
+.validate-cnpj-card #validate-cnpj-result.is-empty {
+    display: block;
+    padding: 12px 15px;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* Mensagem: CNPJ válido */
+.validate-cnpj-card #validate-cnpj-result.is-valid {
+    display: block;
+    padding: 12px 15px;
+    color: #22c55e;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* Mensagem: CNPJ inválido */
+.validate-cnpj-card #validate-cnpj-result.is-invalid {
+    display: block;
+    padding: 12px 15px;
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.validate-cnpj-card #validate-cnpj-result:empty {
+    display: none;
+}
+
+/* ==========================================
+   VANTAGENS — ABAIXO DOS QUATRO CARDS
+========================================== */
+
+.features-section {
+    width: 100%;
+    max-width: 1410px;
+    margin: 38px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    min-width: 0;
+}
+
+.feature-item:not(:last-child) {
+    border-right: 1px solid rgba(45, 143, 233, 0.35);
+    padding-right: 20px;
+}
+
+.feature-icon {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #20d7ff;
+    background: linear-gradient(145deg, #124d8c, #08254c);
+    border: 1px solid rgba(35, 151, 255, 0.4);
+    box-shadow: 0 4px 18px rgba(0, 96, 255, 0.12);
+}
+
+.feature-icon svg {
+    width: 37px;
+    height: 37px;
+}
+
+.feature-info {
+    padding-top: 5px;
+    min-width: 0;
+}
+
+.feature-info h3 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.feature-info p {
+    margin: 0;
+    color: #d2dfef;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+    .features-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+    }
+
+    .feature-item {
+        border-right: none !important;
+        padding-right: 0 !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .features-section {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+    }
+
+    .feature-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* ==========================================
+   CORREÇÃO MOBILE — VALIDAR CPF E CNPJ
+========================================== */
+
+@media (max-width: 768px) {
+    .tools-section > .validate-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 24px;
+    }
+
+    .tools-section > .validate-card .validate-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .tools-section > .validate-card .validate-input-wrapper,
+    .tools-section > .validate-card .validate-button {
+        width: 100%;
+    }
+
+    .tools-section > .validate-card #validate-cpf-result,
+    .tools-section > .validate-card #validate-cnpj-result {
+        position: static !important;
+        display: block;
+        align-self: flex-start;
+        width: fit-content;
+        max-width: 100%;
+        margin: 16px 0 0 !important;
+    }
+
+    .tools-section > .validate-card #validate-cpf-result:empty,
+    .tools-section > .validate-card #validate-cnpj-result:empty {
+        display: none;
+    }
+
+    /* Quatro vantagens em uma coluna no celular */
+    .features-section {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 0 16px;
+        box-sizing: border-box;
+    }
+
+    .feature-item {
+        border-right: none !important;
+        padding-right: 0 !important;
+    }
+}
+
+/* CORREÇÃO DO LAYOUT DOS 4 ITENS INFORMATIVOS */
+
+.features-section {
+    width: 100%;
+    max-width: 1410px;
+    margin: 38px auto 0;
+    padding: 0 20px;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.features-section .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+    width: auto;
+    padding-right: 16px;
+    box-sizing: border-box;
+}
+
+.features-section .feature-icon {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+}
+
+.features-section .feature-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.features-section .feature-info h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.features-section .feature-info p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+    .features-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .features-section .feature-item {
+        border-right: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .features-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .features-section .feature-item {
+        padding-right: 0;
+    }
+}
+
+
+
+/* ===================================================
+   LAYOUT FINAL: COMPACTO NA ALTURA, AMPLO NA LARGURA
+   Referência visual: ondas, documento e prédio
+   =================================================== */
+:root { --page-content-width: 1410px; }
+body { background: radial-gradient(ellipse at center, #06244b, #00142d 78%); position: relative; }
+.site-header, main { position: relative; z-index: 1; }
+body::before {
+    content: "";
+    position: absolute;
+    inset: 76px 0 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("ondas.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% 100%;
+}
+main { width: 100%; max-width: none; padding: 0 0 20px; position: relative; isolation: auto; }
+main::before { content: none; }
+.hero { --hero-padding: 24px; padding: var(--hero-padding) 20px; margin: 0 auto; text-wrap: balance; }
+.hero h1 { font-size: clamp(28px, 2.7vw, 44px); }
+.hero p { margin-top: 12px; }
+.tools-section {
+    width: min(calc(100% - 100px), var(--page-content-width));
+    max-width: var(--page-content-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 26px;
+}
+.tools-section > .tool-card { min-height: 0; padding: 17px 30px 22px; gap: 14px; border-radius: 21px; }
+.tools-section > .tool-card .tool-card-header { min-height: 68px; gap: 22px; margin-bottom: 0; padding-left: 6px; }
+.tools-section > .tool-card .tool-card-icon { width: 68px; height: 68px; }
+.tools-section > .tool-card .tool-card-icon svg { width: 40px; height: 40px; }
+.tools-section > .tool-card .tool-card-info h2 { font-size: clamp(23px, 1.8vw, 28px); }
+.tools-section > .tool-card .tool-card-info p { font-size: 15px; }
+.tools-section > .tool-card .tool-card-result { min-height: 68px; }
+.tools-section > .tool-card .generate-button { min-height: 56px; font-size: 19px; }
+.tools-section > .validate-card { padding-bottom: 24px; align-self: stretch; }
+.tools-section > .validate-card .validate-form { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; }
+.tools-section > .validate-card .validate-input-wrapper { height: 60px; }
+.tools-section > .validate-card .validate-button { min-height: 60px; }
+.features-section {
+    width: min(calc(100% - 100px), var(--page-content-width));
+    max-width: var(--page-content-width);
+    margin: 28px auto 0;
+    padding: 0 10px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+.features-section .feature-item { display: flex; gap: 16px; align-items: flex-start; min-width: 0; padding-right: 12px; }
+.features-section .feature-icon { width: 64px; height: 64px; min-width: 64px; flex: 0 0 64px; }
+.features-section .feature-info { flex: 1; min-width: 0; }
+.features-section .feature-info h3 { font-size: 17px; margin: 0 0 5px; }
+.features-section .feature-info p { font-size: 14px; line-height: 1.45; }
+html.light-theme body { background: #f3f8ff; }
+html.light-theme body::before { opacity: .08; }
+html.light-theme .feature-info h3 { color: #102b4c; }
+html.light-theme .feature-info p { color: #58718e; }
+@media (min-width: 1025px) and (min-height: 720px) {
+    .tools-section > .tool-card { min-height: 0; }
+}
+@media (min-width: 1025px) and (max-height: 820px) {
+    .hero { --hero-padding: 16px; }
+    .hero h1 { font-size: clamp(28px, 2.5vw, 39px); }
+    .hero p { margin-top: 9px; }
+    .tools-section { gap: 14px 22px; }
+    .tools-section > .tool-card { padding: 13px 24px 17px; gap: 11px; }
+    .tools-section > .tool-card .tool-card-header { min-height: 58px; gap: 18px; }
+    .tools-section > .tool-card .tool-card-icon { width: 58px; height: 58px; }
+    .tools-section > .tool-card .tool-card-icon svg { width: 35px; height: 35px; }
+    .tools-section > .tool-card .tool-card-result { min-height: 59px; }
+    .tools-section > .tool-card .generate-button { min-height: 49px; }
+    .tools-section > .validate-card .validate-input-wrapper { height: 53px; }
+    .tools-section > .validate-card .validate-button { min-height: 53px; }
+    .features-section { margin-top: 20px; }
+    .features-section .feature-icon { width: 56px; height: 56px; min-width: 56px; flex-basis: 56px; }
+}
+@media (min-width: 1025px) and (max-height: 680px) {
+    .hero { --hero-padding: 11px; }
+    .hero h1 { font-size: 29px; }
+    .hero p { margin-top: 5px; }
+    .tools-section > .tool-card { padding: 10px 20px 13px; gap: 8px; }
+    .tools-section > .tool-card .tool-card-header { min-height: 48px; }
+    .tools-section > .tool-card .tool-card-icon { width: 48px; height: 48px; }
+    .tools-section > .tool-card .tool-card-info h2 { font-size: 22px; }
+    .tools-section > .tool-card .tool-card-info p { font-size: 13px; }
+    .tools-section > .tool-card .tool-card-result { min-height: 52px; }
+    .tools-section > .tool-card .generate-button { min-height: 44px; }
+    .tools-section > .validate-card .validate-input-wrapper { height: 47px; }
+    .tools-section > .validate-card .validate-button { min-height: 47px; }
+    .features-section { margin-top: 12px; }
+}
+@media (max-width: 1200px) and (min-width: 1025px) {
+    .tools-section, .features-section { width: calc(100% - 48px); }
+    .tools-section > .validate-card .validate-form { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+    .features-section { gap: 12px; }
+    .features-section .feature-icon { flex-basis: 52px; min-width: 52px; width: 52px; height: 52px; }
+    .features-section .feature-item { gap: 10px; }
+}
+@media (max-width: 1024px) {
+    body::before { opacity: .65; }
+    .tools-section { width: calc(100% - 40px); max-width: 740px; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .tools-section > .tool-card { padding: 20px 24px; }
+    .tools-section > .validate-card .validate-form { grid-template-columns: minmax(0, 1fr); }
+    .features-section { width: calc(100% - 40px); max-width: 740px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .features-section .feature-item { border-right: 0; }
+}
+@media (max-width: 600px) {
+    body::before { inset: 68px 0 0; background-position: center top; opacity: .3; }
+    .hero { padding: 26px 16px; }
+    .tools-section { width: calc(100% - 28px); gap: 16px; }
+    .tools-section > .tool-card { padding: 18px; gap: 15px; }
+    .tools-section > .tool-card .tool-card-header { gap: 14px; min-height: 58px; }
+    .tools-section > .tool-card .tool-card-icon { width: 58px; height: 58px; }
+    .tools-section > .tool-card .tool-card-info h2 { font-size: 22px; }
+    .tools-section > .validate-card .validate-form { display: flex; flex-direction: column; gap: 12px; }
+    .tools-section > .validate-card .validate-input-wrapper,
+    .tools-section > .validate-card .validate-button { width: 100%; }
+    .features-section { width: calc(100% - 28px); grid-template-columns: minmax(0, 1fr); padding: 0 8px; gap: 22px; }
+    .features-section .feature-item { padding-right: 0; }
+}
+
+/* ==============================================
+   AJUSTE DE ENCAIXE E TOOLTIP — 13/12
+   ============================================== */
+.tool-card { position: relative; }
+.format-info { position: relative; isolation: isolate; }
+.format-info:hover, .format-info:focus-visible { z-index: 100; }
+.format-info svg { pointer-events: none; }
+.format-info:not(:hover):not(:focus-visible)::after { display: none; }
+.format-info:focus-visible::after { visibility: visible; opacity: 1; }
+.format-info::after {
+    top: 50%;
+    left: calc(100% + 10px);
+    right: auto;
+    transform: translateY(calc(-50% - 12px));
+    z-index: 101;
+    width: max-content;
+    max-width: 150px;
+    overflow-wrap: anywhere;
+    padding: 10px 13px;
+    line-height: 1.45;
+    text-align: center;
+    white-space: normal;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .45), 0 0 0 1px rgba(60, 180, 255, .18);
+}
+@media (min-width: 1025px) {
+    :root { --page-content-width: 1480px; }
+    .tools-section,
+    .features-section {
+        width: min(calc(100% - 88px), var(--page-content-width));
+    }
+    .tools-section { gap: 20px 24px; }
+    .tools-section > .tool-card { padding-left: 27px; padding-right: 27px; }
+    .features-section { margin-top: 26px; gap: 18px; padding: 0 8px; }
+    .features-section .feature-item { gap: 14px; padding-right: 12px; }
+    .features-section .feature-info p { line-height: 1.45; }
+}
+@media (min-width: 1025px) and (max-height: 820px) {
+    .tools-section { gap: 14px 22px; }
+    .tools-section > .tool-card { padding: 13px 24px 17px; }
+    .features-section { margin-top: 19px; }
+}
+@media (max-width: 800px) {
+    .format-info::after {
+        top: auto;
+        bottom: calc(100% + 8px);
+        left: auto;
+        right: -14px;
+        transform: none;
+        max-width: min(240px, calc(100vw - 36px));
+    }
+}
+
+/* ALINHAMENTO FINAL — CPF E CNPJ NA MESMA LINHA */
+@media (min-width: 1025px) {
+    /* Os dois geradores possuem a mesma altura de cabeçalho e opções. */
+    .tools-section > .tool-card:not(.validate-card) .tool-card-header {
+        min-height: 68px;
+    }
+    .tools-section > .tool-card:not(.validate-card) .tool-card-options {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+    }
+    /* Não deixar o gerador de CNPJ subir seus controles. */
+    .tools-section > .generate-cnpj-card .tool-card-options {
+        min-height: 40px;
+    }
+    .tools-section > .tool-card:not(.validate-card) .tool-card-result,
+    .tools-section > .tool-card:not(.validate-card) .generate-button {
+        flex-shrink: 0;
+    }
+    /* Alinhamento da faixa de vantagens com a largura dos cards. */
+    .features-section {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .features-section .feature-item {
+        align-items: center;
+    }
+}
+@media (min-width: 1025px) and (max-height: 820px) {
+    .tools-section > .tool-card:not(.validate-card) .tool-card-header {
+        min-height: 58px;
+    }
+    .tools-section > .tool-card:not(.validate-card) .tool-card-options {
+        min-height: 36px;
+    }
+}
+@media (min-width: 1025px) and (max-height: 680px) {
+    .tools-section > .tool-card:not(.validate-card) .tool-card-header {
+        min-height: 48px;
+    }
+}
+
+/* CORRECAO DE COMPOSICAO: dar respiro aos desenhos do fundo */
+@media (min-width: 1025px) {
+    /* A arte de documento e predio ocupa o topo: os cards nao devem cobri-la. */
+    .hero {
+        max-width: none;
+        padding-block: clamp(26px, 3.7vh, 42px);
+        background: url("documentos.svg") center / 100% 100% no-repeat;
+    }
+    /* Evita que regras antigas comprimam verticalmente a composicao. */
+    .tools-section { row-gap: clamp(15px, 2vh, 22px); }
+    .features-section { margin-top: clamp(20px, 2.7vh, 30px); }
+}
+@media (min-width: 1025px) and (max-height: 760px) {
+    .hero { padding-block: var(--hero-padding); }
+    .features-section { margin-top: 14px; }
+}
+
+/* Reflexos nas bordas do painel */
+html:not(.light-theme) .tool-card {
+    background: radial-gradient(ellipse at top, #0b315d, transparent 75%),
+                linear-gradient(145deg, #092341, #021329);
+    border-color: #097ebf;
+    box-shadow: inset 0 1px 16px #008aff12, 0 10px 28px #000b1b66;
+}
+html:not(.light-theme) :is(.site-header, .tool-card)::before {
+    content: "";
+    position: absolute;
+    inset: -1px 6% auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #009dff 25%, #69eeff, #009dff 75%, transparent);
+    filter: drop-shadow(0 0 3px #009dff) drop-shadow(0 0 7px #007aff);
+    pointer-events: none;
+}
+html:not(.light-theme) .site-header::before { top: auto; bottom: -1px; }
+html:not(.light-theme) .theme-toggle {
+    border-color: #68cbff;
+    box-shadow: inset 0 0 14px #0084ff, 0 0 12px #0084ff55;
+}
+html:not(.light-theme) .hero h1 { text-shadow: 0 0 18px #399aff52; }
+html:not(.light-theme) .hero h1 span { text-shadow: 0 0 20px #009dff66; }
+html:not(.light-theme) :is(.tool-card-icon, .feature-icon) svg {
+    filter: drop-shadow(0 0 6px #00cfff70);
+}
+
+@media (min-width: 1025px) {
+    .tools-section, .features-section {
+        width: min(92%, var(--page-content-width));
+        margin-inline: auto;
+        padding-inline: 0;
+    }
+    .tools-section > .tool-card .tool-card-result,
+    .tools-section > .validate-card .validate-form { margin-top: auto; }
+    .tool-card-options { flex-wrap: wrap; }
+    .tools-section > .tool-card .tool-card-result {
+        grid-template-columns: 48px minmax(0, 1fr) 48px;
+    }
+    .result-number { font-size: clamp(20px, 2vw, 30px); }
+    .tools-section > .validate-card .validate-button {
+        min-width: 0;
+        padding-inline: 8px;
+        gap: 8px;
+        font-size: clamp(15px, 1.35vw, 20px);
+    }
+    .features-section .feature-item { align-items: flex-start; }
+}
+@media (min-width: 1201px) and (min-height: 821px) {
+    .hero h1 { font-size: clamp(36px, 3vw, 48px); }
+    .hero p { font-size: clamp(16px, 1.3vw, 20px); }
+    .tools-section { gap: clamp(20px, 2.3vh, 26px) 26px; }
+    .tools-section > .tool-card { padding: 16px 30px 24px; gap: 16px; }
+    .tools-section > .tool-card .tool-card-header { gap: 26px; }
+    .tools-section > .tool-card .tool-card-icon { width: 74px; height: 74px; }
+    .tools-section > .tool-card .tool-card-icon svg { width: 46px; height: 46px; }
+    .tool-card-options > label:not(.checkbox-label), .checkbox-label { font-size: 16px; }
+    .tool-card-options select { flex-basis: 232px; height: 42px; font-size: 16px; }
+    .checkbox-label input[type="checkbox"] { width: 23px; height: 23px; flex-basis: 23px; }
+    .checkbox-label input[type="checkbox"]:checked::after { width: 14px; height: 10px; }
+    .tools-section > .tool-card:not(.validate-card) .tool-card-options { min-height: 42px; }
+    .tools-section > .tool-card .tool-card-info h2 { font-size: clamp(26px, 2vw, 30px); }
+    .tools-section > .tool-card .tool-card-info p { font-size: clamp(15px, 1.15vw, 18px); }
+    .tools-section > .tool-card .tool-card-result { min-height: 72px; }
+    .tools-section > .tool-card .generate-button { min-height: 58px; font-size: 21px; }
+    .tools-section > .validate-card { padding-bottom: 32px; }
+    .features-section { margin-top: clamp(28px, 3.8vh, 40px); gap: 26px; }
+    .features-section .feature-item { gap: 20px; }
+    .features-section .feature-info h3 { font-size: 19px; }
+    .features-section .feature-info p { font-size: 16px; }
 }
